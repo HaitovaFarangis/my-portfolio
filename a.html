@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farangis – Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind on-the-fly config (optional accent color)
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: {
+              900: '#1F1F1F',
+              800: '#2C2C2C', // your chosen dark gray
+              700: '#3B3F45', // cards/buttons
+            },
+            accent: '#6C63FF'
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(0,0,0,0.35)'
+          }
+        }
+      }
+    }
+  </script>
+    <style>
+        /* Simple scroll-reveal */
+        .reveal { opacity: 0; transform: translateY(24px); transition: all .7s ease; }
+        .reveal.show { opacity: 1; transform: translateY(0); }
+        /* Skills bar animation */
+        .bar { transition: width 1.5s ease; }
+    </style>
+</head>
+<body class="bg-base-700 text-white antialiased">
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 backdrop-blur supports-[backdrop-filter]:bg-base-800/70 bg-base-800/80 border-b border-white/5">
+    <div class="mx-auto max-w-7xl px-5 py-4 flex items-center justify-between">
+      <a href="#home" class="font-semibold tracking-wide">Farangis</a>
+      <nav>
+        <ul class="hidden md:flex items-center gap-6 text-sm">
+          <li><a href="#home" class="hover:text-gray-300">Home</a></li>
+          <li><a href="#about" class="hover:text-gray-300">About</a></li>
+          <li><a href="#services" class="hover:text-gray-300">What I Do</a></li>
+          <li><a href="#process" class="hover:text-gray-300">Work Process</a></li>
+          <li><a href="#skills" class="hover:text-gray-300">Skills</a></li>
+          <li><a href="#portfolio" class="hover:text-gray-300">Portfolio</a></li>
+          <li><a href="#blog" class="hover:text-gray-300">Blog</a></li>
+          <li><a href="#contact" class="hover:text-gray-300">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="menuBtn" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-base-700 hover:bg-gray-600 transition">
+        <span class="sr-only">Open menu</span>
+        ☰
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/5">
+      <ul class="px-5 py-4 grid gap-3 text-sm bg-base-800">
+        <li><a href="#home" class="block py-2">Home</a></li>
+        <li><a href="#about" class="block py-2">About</a></li>
+        <li><a href="#services" class="block py-2">What I Do</a></li>
+        <li><a href="#process" class="block py-2">Work Process</a></li>
+        <li><a href="#skills" class="block py-2">Skills</a></li>
+        <li><a href="#portfolio" class="block py-2">Portfolio</a></li>
+        <li><a href="#blog" class="block py-2">Blog</a></li>
+        <li><a href="#contact" class="block py-2">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="pt-24">
+    <!-- Hero / Home -->
+    <section id="home" class="min-h-[100svh] grid place-items-center bg-base-800">
+      <div class="mx-auto max-w-7xl px-6 grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal space-y-6">
+          <p class="text-xs uppercase tracking-[0.25em] text-gray-300">Hello, I'm</p>
+          <h1 class="text-4xl md:text-5xl font-bold leading-tight">Farangis — Web Developer & Designer</h1>
+          <p class="text-gray-300 max-w-prose">I create modern, accessible and professional websites with clean layouts and calm color palettes. Let’s build something you’ll be proud of.</p>
+          <div class="flex items-center gap-4">
+            <a href="#contact" class="inline-flex items-center px-5 py-3 rounded-xl bg-base-700 hover:bg-gray-600 transition shadow-soft animate-pulse hover:animate-none">Contact Me</a>
+            <a href="#portfolio" class="inline-flex items-center px-5 py-3 rounded-xl border border-white/10 hover:border-white/20 transition">See Portfolio</a>
+          </div>
+        </div>
+        <div class="reveal">
+          <img src="https://picsum.photos/560/640" alt="Profile" class="rounded-2xl shadow-soft w-full" />
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="bg-base-900/60 py-24">
+      <div class="mx-auto max-w-7xl px-6 grid md:grid-cols-2 gap-10 items-center">
+        <div class="reveal order-2 md:order-1 text-left">
+          <h2 class="text-3xl font-semibold mb-4">About Me</h2>
+          <p class="text-gray-300 mb-4">I'm a 15-year-old developer learning HTML, CSS and C++. I love thoughtful interfaces and uncluttered design. My goal is to craft websites that are fast, clear and visually balanced.</p>
+          <p class="text-gray-300">Beyond coding, I enjoy experimenting with layout systems, grid, and motion—to make experiences feel smooth and delightful.</p>
+        </div>
+        <div class="reveal order-1 md:order-2">
+          <img src="https://picsum.photos/520/520" alt="About" class="rounded-2xl shadow-soft w-full" />
+        </div>
+      </div>
+    </section>
+
+    <!-- What I Do (Services) -->
+    <section id="services" class="bg-base-800 py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="reveal text-center mb-12">
+          <h2 class="text-3xl font-semibold">What I Do</h2>
+          <p class="text-gray-300 mt-2">Focused, practical services to help your brand grow.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="reveal rounded-2xl bg-base-700 p-6 hover:-translate-y-1 hover:scale-[1.05] transition shadow-soft">
+            <h3 class="text-xl font-semibold mb-2">Brand Design</h3>
+            <p class="text-gray-300">Visual identity, color systems, and simple design kits to keep everything consistent.</p>
+          </div>
+          <div class="reveal rounded-2xl bg-base-700 p-6 hover:-translate-y-1 hover:scale-[1.05] transition shadow-soft">
+            <h3 class="text-xl font-semibold mb-2">Web Development</h3>
+            <p class="text-gray-300">Responsive websites with clean code and smooth interactions.</p>
+          </div>
+          <div class="reveal rounded-2xl bg-base-700 p-6 hover:-translate-y-1 hover:scale-[1.05] transition shadow-soft">
+            <h3 class="text-xl font-semibold mb-2">UI/UX Design</h3>
+            <p class="text-gray-300">Wireframes and mockups that turn ideas into clear, user-friendly screens.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Process -->
+    <section id="process" class="bg-base-900/60 py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="reveal text-center mb-12">
+          <h2 class="text-3xl font-semibold">Work Process</h2>
+          <p class="text-gray-300 mt-2">Simple steps from idea to launch.</p>
+        </div>
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="reveal rounded-2xl bg-base-700 p-6">
+            <p class="text-xs text-gray-300">Step 01</p>
+            <h3 class="text-lg font-semibold">Idea</h3>
+            <p class="text-gray-300">Goals, requirements, and moodboard.</p>
+          </div>
+          <div class="reveal rounded-2xl bg-base-700 p-6">
+            <p class="text-xs text-gray-300">Step 02</p>
+            <h3 class="text-lg font-semibold">Design</h3>
+            <p class="text-gray-300">Wireframes and clean UI.</p>
+          </div>
+          <div class="reveal rounded-2xl bg-base-700 p-6">
+            <p class="text-xs text-gray-300">Step 03</p>
+            <h3 class="text-lg font-semibold">Development</h3>
+            <p class="text-gray-300">Responsive code and motion.</p>
+          </div>
+          <div class="reveal rounded-2xl bg-base-700 p-6">
+            <p class="text-xs text-gray-300">Step 04</p>
+            <h3 class="text-lg font-semibold">Launch</h3>
+            <p class="text-gray-300">Polish, deploy, and share.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="bg-base-800 py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="reveal text-center mb-12">
+          <h2 class="text-3xl font-semibold">Skills</h2>
+          <p class="text-gray-300 mt-2">A quick snapshot of my current level.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- Left column -->
+          <div class="space-y-6">
+            <div class="reveal">
+              <div class="flex justify-between mb-2"><span>HTML</span><span>90%</span></div>
+              <div class="h-3 bg-base-700 rounded-full overflow-hidden">
+                <div class="bar h-3 bg-accent rounded-full w-0" data-percent="90%"></div>
+              </div>
+            </div>
+            <div class="reveal">
+              <div class="flex justify-between mb-2"><span>CSS</span><span>80%</span></div>
+              <div class="h-3 bg-base-700 rounded-full overflow-hidden">
+                <div class="bar h-3 bg-accent rounded-full w-0" data-percent="80%"></div>
+              </div>
+            </div>
+            <div class="reveal">
+              <div class="flex justify-between mb-2"><span>Figma</span><span>50%</span></div>
+              <div class="h-3 bg-base-700 rounded-full overflow-hidden">
+                <div class="bar h-3 bg-accent rounded-full w-0" data-percent="50%"></div>
+              </div>
+            </div>
+          </div>
+          <!-- Right column -->
+          <div class="space-y-6">
+            <div class="reveal">
+              <div class="flex justify-between mb-2"><span>C++</span><span>70%</span></div>
+              <div class="h-3 bg-base-700 rounded-full overflow-hidden">
+                <div class="bar h-3 bg-accent rounded-full w-0" data-percent="70%"></div>
+              </div>
+            </div>
+            <div class="reveal">
+              <div class="flex justify-between mb-2"><span>JavaScript</span><span>40%</span></div>
+              <div class="h-3 bg-base-700 rounded-full overflow-hidden">
+                <div class="bar h-3 bg-accent rounded-full w-0" data-percent="40%"></div>
+              </div>
+            </div>
+            <div class="reveal">
+              <div class="flex justify-between mb-2"><span>TypeScript</span><span>30% (learning soon)</span></div>
+              <div class="h-3 bg-base-700 rounded-full overflow-hidden">
+                <div class="bar h-3 bg-accent rounded-full w-0" data-percent="30%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="bg-base-900/60 py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="reveal text-center mb-12">
+          <h2 class="text-3xl font-semibold">Portfolio</h2>
+          <p class="text-gray-300 mt-2">A selection of my works and practice projects.</p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <a class="reveal block rounded-2xl overflow-hidden bg-base-700 hover:scale-[1.01] transition shadow-soft" href="#">
+            <img src="https://picsum.photos/600/400?1" class="w-full h-48 object-cover" alt="Work 1"/>
+            <div class="p-4">
+              <h3 class="font-semibold">Landing Page</h3>
+              <p class="text-gray-300 text-sm">Clean hero, responsive grid, subtle motion.</p>
+            </div>
+          </a>
+          <a class="reveal block rounded-2xl overflow-hidden bg-base-700 hover:scale-[1.01] transition shadow-soft" href="#">
+            <img src="https://picsum.photos/600/400?2" class="w-full h-48 object-cover" alt="Work 2"/>
+            <div class="p-4">
+              <h3 class="font-semibold">Portfolio Concept</h3>
+              <p class="text-gray-300 text-sm">Dark UI, typography system, cards.</p>
+            </div>
+          </a>
+          <a class="reveal block rounded-2xl overflow-hidden bg-base-700 hover:scale-[1.01] transition shadow-soft" href="#">
+            <img src="https://picsum.photos/600/400?3" class="w-full h-48 object-cover" alt="Work 3"/>
+            <div class="p-4">
+              <h3 class="font-semibold">Blog Layout</h3>
+              <p class="text-gray-300 text-sm">Article list, tags, reading layout.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="bg-base-800 py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="reveal text-center mb-12">
+          <h2 class="text-3xl font-semibold">Blog</h2>
+          <p class="text-gray-300 mt-2">A simple place for notes: what I learn, tips, and mini-guides.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="reveal rounded-2xl bg-base-700 p-6 hover:-translate-y-1 transition shadow-soft">
+            <h3 class="font-semibold">How I structure CSS</h3>
+            <p class="text-gray-300 text-sm mt-2">My approach to utility classes and components.</p>
+          </article>
+          <article class="reveal rounded-2xl bg-base-700 p-6 hover:-translate-y-1 transition shadow-soft">
+            <h3 class="font-semibold">Learning C++ basics</h3>
+            <p class="text-gray-300 text-sm mt-2">Notes on loops, strings, and problem-solving.</p>
+          </article>
+          <article class="reveal rounded-2xl bg-base-700 p-6 hover:-translate-y-1 transition shadow-soft">
+            <h3 class="font-semibold">Designing with calm colors</h3>
+            <p class="text-gray-300 text-sm mt-2">Why gray/neutral palettes can feel pro.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials (optional) -->
+    <section id="testimonials" class="bg-base-900/60 py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="reveal text-center mb-12">
+          <h2 class="text-3xl font-semibold">Testimonials</h2>
+          <p class="text-gray-300 mt-2">What people say about my work.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="reveal rounded-2xl bg-base-700 p-6">
+            <p class="text-gray-200">“Clean designs and quick delivery. Great attention to detail.”</p>
+            <p class="text-gray-400 text-sm mt-3">— Client Name</p>
+          </div>
+          <div class="reveal rounded-2xl bg-base-700 p-6">
+            <p class="text-gray-200">“Communicates clearly and builds responsive layouts.”</p>
+            <p class="text-gray-400 text-sm mt-3">— Client Name</p>
+          </div>
+          <div class="reveal rounded-2xl bg-base-700 p-6">
+            <p class="text-gray-200">“Professional style with calm color choices. Loved it.”</p>
+            <p class="text-gray-400 text-sm mt-3">— Client Name</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="bg-base-800 py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="reveal text-center mb-12">
+          <h2 class="text-3xl font-semibold">Contact Me</h2>
+          <p class="text-gray-300 mt-2">Have a project or a question? Let's talk.</p>
+        </div>
+        <form class="reveal max-w-xl mx-auto grid gap-4">
+          <input class="w-full p-3 rounded-xl bg-base-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Your Name"/>
+          <input type="email" class="w-full p-3 rounded-xl bg-base-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Your Email"/>
+          <textarea rows="5" class="w-full p-3 rounded-xl bg-base-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Your Message"></textarea>
+          <button type="submit" class="justify-self-start inline-flex items-center px-5 py-3 rounded-xl bg-base-700 hover:bg-gray-600 transition shadow-soft">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-black/40 text-gray-400 text-sm">
+    <div class="mx-auto max-w-7xl px-6 py-6 text-center">© 2025 Farangis Portfolio. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn?.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('show');
+          // animate skill bars when skills section appears
+          if (e.target.id === 'skills' || e.target.closest('#skills')) {
+            document.querySelectorAll('#skills .bar').forEach(el => {
+              const p = el.getAttribute('data-percent') || '0%';
+              el.style.width = p;
+            });
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal, section').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
